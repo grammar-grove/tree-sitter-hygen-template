@@ -1,0 +1,167 @@
+===
+Template with frontmatter
+===
+---
+to: src/<%= h.changeCase.kebab(name) %>.js
+---
+export const <%= name %> = 1;
+---
+
+(template
+  (frontmatter
+    (metadata
+      (key)
+      (value
+        (string_value)
+        (output_directive
+          (code))
+        (string_value))))
+  (body
+    (content)
+    (output_directive
+      (code))
+    (content)))
+
+===
+Booleans, numbers and null
+===
+---
+force: true
+inject: false
+at_line: 3
+to: null
+---
+---
+
+(template
+  (frontmatter
+    (metadata
+      (key)
+      (value
+        (true)))
+    (metadata
+      (key)
+      (value
+        (false)))
+    (metadata
+      (key)
+      (value
+        (number)))
+    (metadata
+      (key)
+      (value
+        (string_value)))))
+
+===
+Less-than signs in values
+===
+---
+before: </head>
+sh: sort < names.txt
+---
+---
+
+(template
+  (frontmatter
+    (metadata
+      (key)
+      (value
+        (string_value)))
+    (metadata
+      (key)
+      (value
+        (string_value)))))
+
+===
+Comments, blank lines and empty values
+===
+---
+# written by the generator
+
+from:
+to: notes.md
+---
+body
+---
+
+(template
+  (frontmatter
+    (comment)
+    (metadata
+      (key))
+    (metadata
+      (key)
+      (value
+        (string_value))))
+  (body
+    (content)))
+
+===
+Indented continuation lines
+===
+---
+sh: |
+  git add .
+  git status
+to: a.txt
+---
+---
+
+(template
+  (frontmatter
+    (metadata
+      (key)
+      (value
+        (string_value))
+      (string_value)
+      (string_value))
+    (metadata
+      (key)
+      (value
+        (string_value)))))
+
+===
+Directives in the body
+===
+<%# header -%>
+<% if (locals.dry) { _%>
+dry <%- name %>
+<%_ } -%>
+---
+
+(template
+  (body
+    (comment_directive
+      (comment))
+    (content)
+    (directive
+      (code))
+    (content)
+    (output_directive
+      (code))
+    (content)
+    (directive
+      (code))))
+
+===
+Frontmatter wrapped in a condition
+===
+---
+to: <% if (skip) { %>null<% } else { %>out.txt<% } %>
+---
+---
+
+(template
+  (frontmatter
+    (metadata
+      (key)
+      (value
+        (string_value)
+        (directive
+          (code))
+        (string_value)
+        (directive
+          (code))
+        (string_value)
+        (directive
+          (code))))))
